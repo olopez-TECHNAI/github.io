@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Omar López — AI & Instructional Technology</title>
+<style>
+  :root {
+    --blue-50: #E6F1FB;
+    --blue-200: #85B7EB;
+    --blue-400: #378ADD;
+    --blue-600: #185FA5;
+    --blue-800: #0C447C;
+    --teal-50: #E1F5EE;
+    --teal-400: #1D9E75;
+    --teal-600: #0F6E56;
+    --coral-50: #FAECE7;
+    --coral-400: #D85A30;
+    --amber-50: #FAEEDA;
+    --amber-400: #BA7517;
+    --purple-50: #EEEDFE;
+    --purple-400: #7F77DD;
+    --gray-100: #D3D1C7;
+    --gray-400: #888780;
+    --text: #1a1a1a;
+    --text-muted: #555;
+    --bg: #ffffff;
+    --bg2: #f8f8f6;
+    --border: rgba(0,0,0,0.1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+    padding: 0 2rem;
+  }
+
+  nav .inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+  }
+
+  nav .logo {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--blue-600);
+    text-decoration: none;
+    letter-spacing: -0.3px;
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+  }
+
+  nav ul a {
+    font-size: 14px;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  nav ul a:hover { color: var(--blue-600); }
+
+  /* SECTIONS */
+  section {
+    padding: 5rem 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  section + section {
+    border-top: 1px solid var(--border);
+  }
+
+  /* HERO */
+  #hero {
+    padding: 6rem 2rem 4rem;
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .hero-text h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -1px;
+    margin-bottom: 1rem;
+  }
+
+  .hero-text h1 span {
+    color: var(--blue-600);
+  }
+
+  .hero-text p {
+    font-size: 17px;
+    color: var(--text-muted);
+    max-width: 440px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tag {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 100px;
+    letter-spacing: 0.2px;
+  }
+
+  .tag-blue { background: var(--blue-50); color: var(--blue-800); }
+  .tag-teal { background: var(--teal-50); color: var(--teal-600); }
+  .tag-coral { background: var(--coral-50); color: var(--coral-400); }
+  .tag-amber { background: var(--amber-50); color: var(--amber-400); }
+  .tag-purple { background: var(--purple-50); color: var(--purple-400); }
+
+  /* ISOMETRIC ILLUSTRATION */
+  .hero-iso {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* SECTION HEADERS */
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--blue-400);
+    margin-bottom: 0.5rem;
+  }
+
+  h2.section-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-intro {
+    color: var(--text-muted);
+    max-width: 540px;
+    margin-bottom: 2.5rem;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+    font-size: 15.5px;
+  }
+
+  .belief-cards {
+    display: grid;
+    gap: 12px;
+  }
+
+  .belief-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    background: var(--bg2);
+  }
+
+  .belief-card .icon-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+
+  .belief-card .icon-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .belief-card h4 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .belief-card p {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  /* CARDS GRID */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .card {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+    background: var(--bg);
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+
+  .card:hover {
+    border-color: var(--blue-200);
+    transform: translateY(-2px);
+  }
+
+  .card-accent {
+    width: 36px;
+    height: 4px;
+    border-radius: 2px;
+    margin-bottom: 1rem;
+  }
+
+  .card h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+  }
+
+  .card p {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  .card-meta {
+    font-size: 12px;
+    color: var(--gray-400);
+    margin-top: 0.75rem;
+  }
+
+  /* BLOG */
+  .blog-list {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .blog-item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.5rem;
+    padding: 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.2s;
+    align-items: start;
+  }
+
+  .blog-item:hover {
+    border-color: var(--blue-200);
+  }
+
+  .blog-date {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--blue-400);
+    text-align: center;
+    line-height: 1.3;
+    min-width: 36px;
+    padding-top: 2px;
+  }
+
+  .blog-date span {
+    display: block;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--blue-600);
+  }
+
+  .blog-item h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .blog-item p {
+    font-size: 13.5px;
+    color: var(--text-muted);
+  }
+
+  /* SOCIALS */
+  .socials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1rem;
+  }
+
+  .social-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .social-card:hover {
+    background: var(--bg2);
+    border-color: var(--blue-200);
+  }
+
+  .social-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .social-card .name {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .social-card .handle {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    padding: 2rem;
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 720px) {
+    #hero {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      padding: 4rem 1.5rem 3rem;
+    }
+
+    .hero-iso { display: none; }
+
+    .about-grid {
+      grid-template-columns: 1fr;
+    }
+
+    nav ul { gap: 1.25rem; }
+    section { padding: 3.5rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="inner">
+    <a class="logo" href="#hero">Omar López</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#presentations">Presentations</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#writing">Writing</a></li>
+      <li><a href="#connect">Connect</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <div class="hero-text">
+    <h1>AI &amp; Instructional<br><span>Technology</span><br>Coordinator</h1>
+    <p>Designing learning experiences at the intersection of pedagogy, technology, and equity — for educators across South Texas and beyond.</p>
+    <div class="hero-tags">
+      <span class="tag tag-blue">Region One ESC</span>
+      <span class="tag tag-teal">K–12 Professional Development</span>
+      <span class="tag tag-coral">AI in Education</span>
+      <span class="tag tag-purple">Instructional Design</span>
+      <span class="tag tag-amber">STEM</span>
+    </div>
+  </div>
+
+  <div class="hero-iso">
+    <svg width="360" height="340" viewBox="0 0 360 340" xmlns="http://www.w3.org/2000/svg">
+      <!-- Isometric grid illustration: stacked learning blocks -->
+
+      <!-- Shadow/base platform -->
+      <ellipse cx="180" cy="310" rx="130" ry="22" fill="#E6F1FB" opacity="0.6"/>
+
+      <!-- Bottom block — teal: Pedagogy -->
+      <g transform="translate(90, 200)">
+        <polygon points="90,40 180,0 180,50 90,90" fill="#0F6E56"/>
+        <polygon points="0,40 90,0 90,90 0,50" fill="#1D9E75"/>
+        <polygon points="0,0 90,-40 180,0 90,40" fill="#5DCAA5"/>
+        <text x="90" y="18" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#04342C" transform="skewX(-20) translate(10,0)">PEDAGOGY</text>
+      </g>
+
+      <!-- Middle block — blue: Technology -->
+      <g transform="translate(90, 135)">
+        <polygon points="90,40 180,0 180,50 90,90" fill="#185FA5"/>
+        <polygon points="0,40 90,0 90,90 0,50" fill="#378ADD"/>
+        <polygon points="0,0 90,-40 180,0 90,40" fill="#85B7EB"/>
+        <text x="90" y="18" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#042C53" transform="skewX(-20) translate(10,0)">TECHNOLOGY</text>
+      </g>
+
+      <!-- Top block — coral: Equity -->
+      <g transform="translate(90, 70)">
+        <polygon points="90,40 180,0 180,50 90,90" fill="#993C1D"/>
+        <polygon points="0,40 90,0 90,90 0,50" fill="#D85A30"/>
+        <polygon points="0,0 90,-40 180,0 90,40" fill="#F0997B"/>
+        <text x="90" y="18" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#4A1B0C" transform="skewX(-20) translate(10,0)">EQUITY</text>
+      </g>
+
+      <!-- floating accent cubes -->
+      <g transform="translate(270, 130)">
+        <polygon points="22,10 44,0 44,12 22,22" fill="#185FA5"/>
+        <polygon points="0,10 22,0 22,22 0,12" fill="#378ADD"/>
+        <polygon points="0,0 22,-10 44,0 22,10" fill="#B5D4F4"/>
+      </g>
+
+      <g transform="translate(20, 150)">
+        <polygon points="18,8 36,0 36,10 18,18" fill="#3B6D11"/>
+        <polygon points="0,8 18,0 18,18 0,10" fill="#639922"/>
+        <polygon points="0,0 18,-8 36,0 18,8" fill="#C0DD97"/>
+      </g>
+
+      <g transform="translate(40, 90)">
+        <polygon points="14,6 28,0 28,8 14,14" fill="#7F77DD"/>
+        <polygon points="0,6 14,0 14,14 0,8" fill="#AFA9EC"/>
+        <polygon points="0,0 14,-6 28,0 14,6" fill="#CECBF6"/>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label">Background</p>
+  <h2 class="section-title">About me</h2>
+
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm an AI and Instructional Technology Coordinator at <strong>Region One Education Service Center</strong> in Edinburg, Texas — serving educators across Hidalgo, Starr, and Willacy counties.</p>
+      <p>With nearly 15 years of classroom experience teaching middle school science and ELA, I now design and facilitate professional development at the intersection of pedagogy, technology, and equity. My approach is neither hype-driven nor fear-driven — I emphasize human-in-the-loop, critical and intentional use of AI.</p>
+      <p>Outside of work, I create graffiti and word art under the tag <strong>MIXEL</strong>, explore sketchnote-style visual communication, and stay hands-on with maker projects like 3D printing.</p>
+    </div>
+
+    <div class="belief-cards">
+      <div class="belief-card">
+        <div class="icon-row">
+          <div class="icon-dot" style="background: var(--blue-50);">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#185FA5" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 5v3l2 2"/></svg>
+          </div>
+          <h4>Pedagogy before tools</h4>
+        </div>
+        <p>The question is always what students need to learn, not what technology is available.</p>
+      </div>
+      <div class="belief-card">
+        <div class="icon-row">
+          <div class="icon-dot" style="background: var(--teal-50);">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#0F6E56" stroke-width="1.5"><path d="M8 2l2 4h4l-3 3 1 4L8 11l-4 2 1-4L2 6h4z"/></svg>
+          </div>
+          <h4>Students as creators</h4>
+        </div>
+        <p>Technology should transform learning, not merely digitize it. Curiosity drives creativity drives learning.</p>
+      </div>
+      <div class="belief-card">
+        <div class="icon-row">
+          <div class="icon-dot" style="background: var(--coral-50);">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#D85A30" stroke-width="1.5"><rect x="2" y="6" width="12" height="8" rx="2"/><path d="M5 6V4a3 3 0 0 1 6 0v2"/></svg>
+          </div>
+          <h4>Ethics &amp; equity first</h4>
+        </div>
+        <p>AI in education must center privacy, equity, and the communities it serves.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRESENTATIONS -->
+<section id="presentations">
+  <p class="section-label">Speaking &amp; workshops</p>
+  <h2 class="section-title">Presentations</h2>
+  <p class="section-intro">Keynotes, workshops, and conference sessions on AI in education, instructional technology, and educator professional development.</p>
+
+  <div class="cards-grid">
+    <a href="#" class="card">
+      <div class="card-accent" style="background: var(--blue-400);"></div>
+      <h3>Teaching with AI: a framework for K–12 educators</h3>
+      <p>An introduction to human-in-the-loop AI use for classroom teachers — balancing efficiency with intentionality.</p>
+      <p class="card-meta">Region One ESC · 2024</p>
+    </a>
+    <a href="#" class="card">
+      <div class="card-accent" style="background: var(--teal-400);"></div>
+      <h3>Pedagogy first: rethinking ed-tech adoption</h3>
+      <p>Why frameworks like TPACK, SAMR, and TIM matter before you open any app — and how to use them in PD.</p>
+      <p class="card-meta">Conference · 2024</p>
+    </a>
+    <a href="#" class="card">
+      <div class="card-accent" style="background: var(--coral-400);"></div>
+      <h3>AI equity in the Rio Grande Valley</h3>
+      <p>Examining how AI tools interact with underserved communities — and what responsible adoption looks like at the district level.</p>
+      <p class="card-meta">Region One ESC · 2023</p>
+    </a>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research">
+  <p class="section-label">Scholarship</p>
+  <h2 class="section-title">Research &amp; publications</h2>
+  <p class="section-intro">Ongoing work in instructional technology, teacher professional development, and AI in education.</p>
+
+  <div class="cards-grid">
+    <a href="#" class="card">
+      <div class="card-accent" style="background: var(--purple-400);"></div>
+      <h3>Cohort-based PD for instructional technology</h3>
+      <p>Dissertation research examining how student learning is personalized while teacher PD remains standardized and decontextualized.</p>
+      <p class="card-meta">Dissertation · In progress</p>
+    </a>
+    <a href="#" class="card">
+      <div class="card-accent" style="background: var(--blue-400);"></div>
+      <h3>Adult ELLs &amp; LLMs: a qualitative case study</h3>
+      <p>Exploring how adult English learners' interactions with large language models influence self-perceived proficiency, communication confidence, and anxiety.</p>
+      <p class="card-meta">Qualitative Case Study · In progress</p>
+    </a>
+    <a href="#" class="card">
+      <div class="card-accent" style="background: var(--teal-400);"></div>
+      <h3>Instructional technology RFP design</h3>
+      <p>Cooperative purchasing framework development for AI in Education, STEM curriculum, esports, and PD services at the ESC level.</p>
+      <p class="card-meta">Region One ESC · 2024</p>
+    </a>
+  </div>
+</section>
+
+<!-- WRITING / BLOG -->
+<section id="writing">
+  <p class="section-label">Ideas &amp; reflection</p>
+  <h2 class="section-title">Writing</h2>
+  <p class="section-intro">Notes on teaching, technology, creativity, and what it means to learn well.</p>
+
+  <div class="blog-list">
+    <a href="#" class="blog-item">
+      <div class="blog-date"><span>01</span>JAN</div>
+      <div>
+        <h3>Why I always ask "what would a teacher do?" before deploying any AI tool</h3>
+        <p>A reflection on keeping the human — and the pedagogy — firmly in the loop when classrooms adopt new technology.</p>
+      </div>
+    </a>
+    <a href="#" class="blog-item">
+      <div class="blog-date"><span>15</span>NOV</div>
+      <div>
+        <h3>Sketchnoting as a professional practice: thinking visually in complex systems</h3>
+        <p>How drawing your thinking makes you a clearer communicator — and a more reflective practitioner.</p>
+      </div>
+    </a>
+    <a href="#" class="blog-item">
+      <div class="blog-date"><span>02</span>SEP</div>
+      <div>
+        <h3>The curiosity → creativity → learning loop</h3>
+        <p>On building conditions where students stop consuming technology and start making things with it.</p>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- CONNECT / SOCIALS -->
+<section id="connect">
+  <p class="section-label">Links</p>
+  <h2 class="section-title">Connect</h2>
+  <p class="section-intro">Find me across the web or reach out directly.</p>
+
+  <div class="socials-grid">
+    <a href="https://linkedin.com/in/" class="social-card" target="_blank" rel="noopener">
+      <div class="social-icon" style="background: #E6F1FB;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#185FA5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      </div>
+      <div>
+        <p class="name">LinkedIn</p>
+        <p class="handle">Omar López</p>
+      </div>
+    </a>
+    <a href="https://twitter.com/" class="social-card" target="_blank" rel="noopener">
+      <div class="social-icon" style="background: #E6F1FB;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#185FA5"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.7 5.3 4.3 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
+      </div>
+      <div>
+        <p class="name">X / Twitter</p>
+        <p class="handle">@handle</p>
+      </div>
+    </a>
+    <a href="https://instagram.com/" class="social-card" target="_blank" rel="noopener">
+      <div class="social-icon" style="background: var(--coral-50);">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D85A30" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#D85A30" stroke="none"/></svg>
+      </div>
+      <div>
+        <p class="name">Instagram</p>
+        <p class="handle">MIXEL art</p>
+      </div>
+    </a>
+    <a href="mailto:your@email.com" class="social-card">
+      <div class="social-icon" style="background: var(--teal-50);">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F6E56" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </div>
+      <div>
+        <p class="name">Email</p>
+        <p class="handle">Get in touch</p>
+      </div>
+    </a>
+    <a href="https://regionone.esc1.net" class="social-card" target="_blank" rel="noopener">
+      <div class="social-icon" style="background: var(--purple-50);">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7F77DD" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </div>
+      <div>
+        <p class="name">Region One ESC</p>
+        <p class="handle">regionone.esc1.net</p>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Omar López · AI &amp; Instructional Technology Coordinator · Region One ESC · Edinburg, Texas</p>
+</footer>
+
+</body>
+</html>
